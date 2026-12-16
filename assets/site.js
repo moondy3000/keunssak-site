@@ -1,0 +1,60 @@
+(function(){
+  var hd=document.querySelector('.hd');
+  // 헤더 그림자 · 맨 위로 버튼
+  var top=document.getElementById('ks-top');
+  function onScroll(){
+    var y=window.scrollY||0;
+    if(hd) hd.classList.toggle('on',y>10);
+    if(top) top.classList.toggle('show',y>400);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(top) top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  // 모바일 메뉴
+  var bg=document.querySelector('.burger');
+  if(bg) bg.addEventListener('click',function(){hd.classList.toggle('open');});
+
+  // 도망다니는 CONTACT NOW (최대 2번)
+  document.querySelectorAll('.badge[data-run]').forEach(function(b){
+    var area=b.closest(b.getAttribute('data-run'))||b.parentNode, n=0, max=+(b.getAttribute('data-max')||2);
+    b.addEventListener('mouseenter',function(){
+      if(n>=max||window.matchMedia('(hover:none)').matches) return;
+      n++;
+      var a=area.getBoundingClientRect(), r=b.getBoundingClientRect();
+      var vt=Math.max(a.top, 100), vb=Math.min(a.bottom, window.innerHeight);
+      var minX=a.left+20, maxX=a.right-r.width-20, minY=vt+10, maxY=vb-r.height-10;
+      if(maxY<minY){minY=a.top;maxY=a.bottom-r.height;}
+      var best=null,bd=-1;
+      for(var i=0;i<12;i++){
+        var x=minX+Math.random()*(maxX-minX), y=minY+Math.random()*(maxY-minY);
+        var d=Math.hypot(x-r.left,y-r.top);
+        if(d>bd){bd=d;best=[x,y];}
+      }
+      var cur=(b._t||[0,0]);
+      var tx=cur[0]+best[0]-r.left, ty=cur[1]+best[1]-r.top;
+      b._t=[tx,ty];
+      b.style.transform='translate('+tx+'px,'+ty+'px)';
+    });
+  });
+
+  // 영상 팝업
+  var lb=document.querySelector('.lb');
+  if(lb){
+    var fr=lb.querySelector('iframe');
+    document.querySelectorAll('[data-yt]').forEach(function(el){
+      el.addEventListener('click',function(e){e.preventDefault();fr.src='https://www.youtube.com/embed/'+el.getAttribute('data-yt')+'?autoplay=1&rel=0';lb.classList.add('on');});
+    });
+    function close(){lb.classList.remove('on');fr.src='about:blank';}
+    lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  }
+
+  // 작업 분류
+  var cats=document.querySelectorAll('.cat');
+  function filt(c){
+    cats.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-cat')===c);});
+    document.querySelectorAll('.work').forEach(function(w){w.classList.toggle('hide',!!c&&w.getAttribute('data-cat')!==c);});
+  }
+  cats.forEach(function(x){x.addEventListener('click',function(){filt(x.getAttribute('data-cat'));history.replaceState(null,'',x.getAttribute('data-cat')?'#'+x.getAttribute('data-cat'):'#works');});});
+  document.querySelectorAll('.chip[data-cat]').forEach(function(x){x.addEventListener('click',function(){filt(x.getAttribute('data-cat'));document.getElementById('works').scrollIntoView({behavior:'smooth'});});});
+  if(cats.length){var h=decodeURIComponent(location.hash.slice(1));if(h&&h!=='works'&&document.querySelector('.cat[data-cat="'+h+'"]'))filt(h);}
+})();
