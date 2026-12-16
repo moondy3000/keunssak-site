@@ -36,6 +36,21 @@
     });
   });
 
+
+  // 스크롤하면 살짝 올라오는 모션
+  var sel='.hero h1,.whero h1,.whero .sd,.feed .eb,.feed .t,.feed .juicer,.feed .yt,.label,.h-36,.reel,.intro,.big4 .it,.cta h2,.cta .btn,.ab1 h1,.ab1 .photo,.two>*,.redsec p,.cards3>div,.hist .ys>div,.abcta,.kw>.eb,.kw>h2,.kw>.lead,.kw .card,.kw .st,.kw .note,.wt,.cats,.work,.price h1,.price .lead,.price h2,.price h2+p,.pt,.price .notes,.contact h1,.contact h2,.contact .info,.contact .box,.post h1,.post .yt,.post .pics img';
+  var els=document.querySelectorAll(sel);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
+    var vh=window.innerHeight;
+    els.forEach(function(el){
+      el.classList.add('rv');
+      var p=el.parentElement, sib=p?[].filter.call(p.children,function(c){return c.matches(sel);}):[], i=sib.indexOf(el);
+      if(i>0&&sib.length>1) el.style.transitionDelay=Math.min(i%4,3)*0.1+'s';
+      io.observe(el);
+    });
+  }
+
   // 영상 팝업
   var lb=document.querySelector('.lb');
   if(lb){
