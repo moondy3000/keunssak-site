@@ -363,3 +363,6 @@ body:has(.jcr-modal-fade-shown) #ks-top{display:none!important}
  .kt-all p{padding:0 10px}
 }
 .work .th img{object-position:50% 12%}
+.post .pdesc{margin:-6px 0 22px;color:#555;line-height:1.7;font-size:15px}
+.post .plink{margin:10px 0 30px;text-align:right}
+.post .plink a{color:#111;font-weight:600;text-decoration:underline;text-underline-offset:3px}
