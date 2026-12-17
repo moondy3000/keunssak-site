@@ -375,3 +375,6 @@ body:has(.jcr-modal-fade-shown) #ks-top{display:none!important}
 .sgrid .st{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;word-break:keep-all}
 .lb.vert .box{width:auto;height:min(86vh,900px);aspect-ratio:9/16;max-width:100%}
 @media(max-width:600px){.sgrid{grid-template-columns:repeat(2,1fr);gap:18px 12px}}
+.sgrid.h{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.sgrid.h .si{aspect-ratio:16/9}
+@media(max-width:600px){.sgrid.h{grid-template-columns:1fr 1fr}}
