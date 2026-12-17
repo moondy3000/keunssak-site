@@ -38,7 +38,7 @@
 
 
   // 스크롤하면 살짝 올라오는 모션
-  var sel='.hero h1,.whero h1,.whero .sd,.feed .eb,.feed .t,.feed .jfeed,.feed .yt,.label,.h-36,.reel,.intro,.big4 .it,.cta h2,.cta .btn,.ab1 h1,.ab1 .photo,.two>*,.redsec p,.cards3>div,.hist .ys>div,.abcta,.kw>.eb,.kw>h2,.kw>.lead,.kw .card,.kw .st,.kw .note,.wt,.cats,.work,.price h1,.price .lead,.price h2,.price h2+p,.pt,.price .notes,.contact h1,.contact h2,.contact .info,.contact .box,.post h1,.post .yt,.post .pics img';
+  var sel='.hero h1:not(.sr),.whero h1,.whero .sd,.feed .eb,.feed .t,.feed .jfeed,.feed .yt,.label,.h-36,.reel,.intro,.big4 .it,.cta h2,.cta .btn,.ab1 h1,.ab1 .photo,.two>*,.redsec p,.cards3>div,.hist .ys>div,.abcta,.kw>.eb,.kw>h2,.kw>.lead,.kw .card,.kw .st,.kw .note,.wt,.cats,.work,.price h1,.price .lead,.price h2,.price h2+p,.pt,.price .notes,.contact h1,.contact h2,.contact .info,.contact .box,.post h1,.post .yt,.post .pics img';
   var els=document.querySelectorAll(sel);
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
@@ -49,6 +49,40 @@
       if(i>0&&sib.length>1) el.style.transitionDelay=Math.min(i%4,3)*0.1+'s';
       io.observe(el);
     });
+  }
+
+
+  // 홈 첫 화면 타이포 모션: 영상 → 사진 → 디자인 → AI → 모아보기 → 반복
+  var kt=document.querySelector('.kt');
+  if(kt && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var items=[['영상','홍보영상 · 행사 스케치 · 인터뷰 · 숏폼'],['사진','행사 · 돌잔치 · 제품 · 공간 · 드론'],['디자인','현수막 · 배너 · 리플렛 · 인쇄물'],['AI','캐릭터 영상 · AI 숏폼 · AI 이미지']];
+    var sc=kt.querySelector('.kt-scene'), wd=kt.querySelector('.kt-word'), sb=kt.querySelector('.kt-sub'), no=kt.querySelector('.kt-no b'), all=kt.querySelector('.kt-all');
+    var HOLD=2400, i=0;
+    function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+    function frame(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r);});});}
+    async function scene(k){
+      var it=items[k];
+      wd.className='kt-word'; sc.className='kt-scene';
+      wd.innerHTML=it[0].split('').map(function(c,j){return '<span class="ch" style="transition-delay:'+(j*0.07)+'s">'+c+'</span>';}).join('');
+      sb.textContent=it[1]; no.textContent='0'+(k+1);
+      sc.style.setProperty('--hold',(HOLD/1000)+'s');
+      await frame();
+      wd.classList.add('in'); sc.classList.add('on');
+      await wait(HOLD+500);
+      wd.classList.add('out'); sc.classList.add('leave');
+      await wait(650);
+    }
+    async function loop(){
+      while(true){
+        for(i=0;i<items.length;i++) await scene(i);
+        sc.style.visibility='hidden';
+        all.className='kt-all'; await frame(); all.classList.add('on');
+        await wait(3400);
+        all.classList.add('leave'); await wait(600);
+        all.className='kt-all'; sc.style.visibility='';
+      }
+    }
+    loop();
   }
 
   // 영상 팝업

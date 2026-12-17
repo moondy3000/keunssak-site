@@ -299,3 +299,54 @@ main{padding-top:var(--hd)}
 
 /* 인스타 팝업 열렸을 때 맨 위로 버튼 숨김 */
 body:has(.jcr-modal-fade-shown) #ks-top{display:none!important}
+
+/* ---------- 홈 첫 화면: 큰싹이 하는 일 타이포 모션 ---------- */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.khero{background:#fff!important;color:#111;flex-direction:column}
+.khero::before{display:none}
+.kt-bg{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:4vh 0;pointer-events:none;overflow:hidden}
+.kt-row{display:flex;width:max-content;animation:ktm 70s linear infinite}
+.kt-row.r2{animation-direction:reverse;animation-duration:80s}
+.kt-row span{font-size:clamp(70px,11vw,170px);font-weight:900;line-height:1;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px #e9e9e9;white-space:nowrap}
+@keyframes ktm{to{transform:translateX(-50%)}}
+.kt{position:relative;z-index:2;width:100%;max-width:1250px;padding:0 40px;display:grid}
+.kt>*{grid-area:1/1}
+.kt-scene,.kt-all{display:flex;flex-direction:column;align-items:center;text-align:center}
+.kt-no{font-size:14px;font-weight:600;letter-spacing:.2em;color:#999;margin-bottom:14px;opacity:0;transition:opacity .5s}
+.kt-no b{color:var(--red)}
+.kt-word{font-size:clamp(96px,15vw,230px);line-height:1.05;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;padding:0 .05em .04em}
+.kt-word .ch{display:inline-block;transform:translateY(105%);font-weight:100;transition:transform .8s cubic-bezier(.2,.8,.2,1),font-weight 1.1s cubic-bezier(.3,.7,.2,1)}
+.kt-word.in .ch{transform:none;font-weight:800}
+.kt-word.out .ch{transform:translateY(-105%);font-weight:100;transition:transform .55s cubic-bezier(.6,0,.8,.3),font-weight .5s}
+.kt-sub{margin-top:18px;font-size:clamp(15px,1.5vw,21px);font-weight:300;color:#444;letter-spacing:-.01em;opacity:0;transform:translateY(14px);transition:opacity .6s .35s,transform .6s .35s}
+.kt-sub::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--red);margin-right:10px;vertical-align:middle;transform:translateY(-2px)}
+.kt-scene.on .kt-no,.kt-scene.on .kt-sub{opacity:1;transform:none}
+.kt-scene.leave .kt-no,.kt-scene.leave .kt-sub{opacity:0;transition-delay:0s}
+.kt-bar{display:block;width:120px;height:2px;background:#eee;margin-top:28px;position:relative;overflow:hidden}
+.kt-bar::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left}
+.kt-scene.on .kt-bar::after{transform:scaleX(1);transition:transform var(--hold,2.4s) linear}
+.kt-all{opacity:0;pointer-events:none}
+.kt-all-w{display:flex;gap:.35em;font-size:clamp(48px,8vw,120px);letter-spacing:-.04em;line-height:1.1}
+.kt-all-w span{font-weight:100;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),font-weight 1s}
+.kt-all-w span:nth-child(2){transition-delay:.12s}.kt-all-w span:nth-child(3){transition-delay:.24s}.kt-all-w span:nth-child(4){transition-delay:.36s}
+.kt-all p{margin-top:20px;font-size:clamp(15px,1.6vw,22px);font-weight:300;color:#444;opacity:0;transition:opacity .6s .7s}
+.kt-all p b{font-weight:800;color:var(--red)}
+.kt-all.on{opacity:1}
+.kt-all.on .kt-all-w span{opacity:1;transform:none;font-weight:800}
+.kt-all.on .kt-all-w span:nth-child(even){font-weight:300}
+.kt-all.on p{opacity:1}
+.kt-all.leave{opacity:0;transition:opacity .5s}
+@media (max-width:767px){
+ .kt{padding:0 16px}
+ .kt-word{font-size:clamp(72px,24vw,130px)}
+ .kt-all-w{font-size:clamp(34px,11vw,60px)}
+ .kt-row span{font-size:72px}
+}
+@media (prefers-reduced-motion:reduce){
+ .kt-row{animation:none}
+ .kt-scene{display:none}
+ .kt-all{opacity:1}.kt-all .kt-all-w span,.kt-all p{opacity:1;transform:none;font-weight:800}
+}
+.khero .badge{left:auto;right:max(40px,calc(50% - 560px));top:auto;bottom:70px}
+.kt-all-w{flex-wrap:wrap;justify-content:center}
+@media (max-width:767px){.khero .badge{right:20px;bottom:36px}}
