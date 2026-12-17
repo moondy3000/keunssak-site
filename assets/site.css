@@ -362,3 +362,4 @@ body:has(.jcr-modal-fade-shown) #ks-top{display:none!important}
  .kt-all-w.en{font-size:clamp(30px,9.5vw,48px)}
  .kt-all p{padding:0 10px}
 }
+.work .th img{object-position:50% 12%}
