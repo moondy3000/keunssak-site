@@ -45,7 +45,7 @@ main{padding-top:var(--hd)}
 .hero .badge{position:absolute;width:102px;height:102px;left:calc(50% + 150px);top:calc(50% + 140px);z-index:3}
 .feed{max-width:1080px;margin:0 auto;padding:90px 0 10px}
 .feed .t{color:#111;font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0 0 20px}
-.feed iframe.juicer{display:block;width:100%;height:2330px;border:0}
+.feed .jfeed{min-height:600px}
 .feed .more{text-align:right;margin-top:10px}
 .feed .more a{color:var(--red)}
 .feed .yt{position:relative;padding-top:56.25%}
@@ -233,7 +233,6 @@ main{padding-top:var(--hd)}
  .hero .badge{width:84px;height:84px;left:auto;right:24px;top:auto;bottom:40px}
  .feed{padding:50px 20px 0}
  .feed .t{font-size:22px;margin-bottom:16px}
- .feed iframe.juicer{height:1350px}
  .wwd{padding:50px 0 70px}
  .reel{margin:0 -20px 8px}
  .vid{width:240px}
@@ -297,3 +296,6 @@ main{padding-top:var(--hd)}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* 인스타 팝업 열렸을 때 맨 위로 버튼 숨김 */
+body:has(.jcr-modal-fade-shown) #ks-top{display:none!important}
