@@ -366,3 +366,12 @@ body:has(.jcr-modal-fade-shown) #ks-top{display:none!important}
 .post .pdesc{margin:-6px 0 22px;color:#555;line-height:1.7;font-size:15px}
 .post .plink{margin:10px 0 30px;text-align:right}
 .post .plink a{color:#111;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;margin:6px 0 40px}
+.sgrid .sv{display:block;color:#111;text-decoration:none}
+.sgrid .si{display:block;position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:#111}
+.sgrid .si img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.sgrid .sv:hover img{transform:scale(1.04)}
+.sgrid .si i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:16px;padding-left:3px}
+.sgrid .st{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;word-break:keep-all}
+.lb.vert .box{width:auto;height:min(86vh,900px);aspect-ratio:9/16;max-width:100%}
+@media(max-width:600px){.sgrid{grid-template-columns:repeat(2,1fr);gap:18px 12px}}
