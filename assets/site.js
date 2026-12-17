@@ -52,18 +52,23 @@
   }
 
 
-  // 홈 첫 화면 타이포 모션: 영상 → 사진 → 디자인 → AI → 모아보기 → 반복
+  // 홈 첫 화면 타이포 모션: 한글 한 바퀴 → 영어 한 바퀴 → 반복
   var kt=document.querySelector('.kt');
   if(kt && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var items=[['영상','홍보영상 · 행사 스케치 · 인터뷰 · 숏폼'],['사진','행사 · 돌잔치 · 제품 · 공간 · 드론'],['디자인','현수막 · 배너 · 리플렛 · 인쇄물'],['AI','캐릭터 영상 · AI 숏폼 · AI 이미지']];
-    var sc=kt.querySelector('.kt-scene'), wd=kt.querySelector('.kt-word'), sb=kt.querySelector('.kt-sub'), no=kt.querySelector('.kt-no b'), all=kt.querySelector('.kt-all');
-    var HOLD=2400, i=0;
+    var SETS=[
+      {en:false, items:[['영상','홍보영상 · 행사 스케치 · 인터뷰 · 숏폼'],['사진','행사 · 돌잔치 · 제품 · 공간 · 드론'],['디자인','현수막 · 배너 · 리플렛 · 인쇄물'],['AI','캐릭터 영상 · AI 숏폼 · AI 이미지']],
+       words:['영상','사진','디자인','AI'], line:'기획부터 납품까지, <b>큰싹</b>이 직접 만듭니다.'},
+      {en:true, items:[['VIDEO','Promo films · Event films · Interviews · Short-form'],['PHOTO','Events · First birthdays · Products · Spaces · Drone'],['DESIGN','Banners · Signage · Leaflets · Print'],['AI','Character films · AI short-form · AI imagery']],
+       words:['VIDEO','PHOTO','DESIGN','AI'], line:'From planning to delivery, made by <b>KEUNSSAK</b>.'}
+    ];
+    var sc=kt.querySelector('.kt-scene'), wd=kt.querySelector('.kt-word'), sb=kt.querySelector('.kt-sub'), no=kt.querySelector('.kt-no b'), all=kt.querySelector('.kt-all'), allW=kt.querySelector('.kt-all-w'), allP=kt.querySelector('.kt-all p');
+    var HOLD=2400;
     function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
     function frame(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r);});});}
-    async function scene(k){
-      var it=items[k];
-      wd.className='kt-word'; sc.className='kt-scene';
-      wd.innerHTML=it[0].split('').map(function(c,j){return '<span class="ch" style="transition-delay:'+(j*0.07)+'s">'+c+'</span>';}).join('');
+    async function scene(set,k){
+      var it=set.items[k];
+      wd.className='kt-word'+(set.en?' en':''); sc.className='kt-scene';
+      wd.innerHTML=it[0].split('').map(function(c,j){return '<span class="ch" style="transition-delay:'+(j*(set.en?0.05:0.07))+'s">'+c+'</span>';}).join('');
       sb.textContent=it[1]; no.textContent='0'+(k+1);
       sc.style.setProperty('--hold',(HOLD/1000)+'s');
       await frame();
@@ -72,17 +77,22 @@
       wd.classList.add('out'); sc.classList.add('leave');
       await wait(650);
     }
-    async function loop(){
-      while(true){
-        for(i=0;i<items.length;i++) await scene(i);
-        sc.style.visibility='hidden';
-        all.className='kt-all'; await frame(); all.classList.add('on');
-        await wait(3400);
-        all.classList.add('leave'); await wait(600);
-        all.className='kt-all'; sc.style.visibility='';
-      }
+    async function finale(set){
+      allW.className='kt-all-w'+(set.en?' en':'');
+      allW.innerHTML=set.words.map(function(w){return '<span>'+w+'</span>';}).join('');
+      allP.innerHTML=set.line;
+      sc.style.visibility='hidden';
+      all.className='kt-all'; await frame(); all.classList.add('on');
+      await wait(3600);
+      all.classList.add('leave'); await wait(600);
+      all.className='kt-all'; sc.style.visibility='';
     }
-    loop();
+    (async function(){
+      for(var n=0;;n=(n+1)%SETS.length){
+        for(var k=0;k<SETS[n].items.length;k++) await scene(SETS[n],k);
+        await finale(SETS[n]);
+      }
+    })();
   }
 
   // 영상 팝업

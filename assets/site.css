@@ -350,3 +350,15 @@ body:has(.jcr-modal-fade-shown) #ks-top{display:none!important}
 .khero .badge{left:auto;right:max(40px,calc(50% - 560px));top:auto;bottom:70px}
 .kt-all-w{flex-wrap:wrap;justify-content:center}
 @media (max-width:767px){.khero .badge{right:20px;bottom:36px}}
+
+/* 타이포 모션: 영어 버전 + 마지막 멘트 가운데 정렬 */
+.kt-word.en{font-size:clamp(84px,13vw,200px);letter-spacing:-.03em}
+.kt-all{justify-content:center;width:100%}
+.kt-all-w{width:100%;justify-content:center;text-align:center}
+.kt-all-w.en{font-size:clamp(40px,6.4vw,100px);letter-spacing:-.02em}
+.kt-all p{width:100%;text-align:center;margin-left:auto;margin-right:auto}
+@media (max-width:767px){
+ .kt-word.en{font-size:clamp(56px,17vw,96px)}
+ .kt-all-w.en{font-size:clamp(30px,9.5vw,48px)}
+ .kt-all p{padding:0 10px}
+}
