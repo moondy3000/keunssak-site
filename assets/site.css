@@ -380,7 +380,7 @@ body:has(.jcr-modal-fade-shown) #ks-top{display:none!important}
 @media(max-width:600px){.sgrid.h{grid-template-columns:1fr 1fr}}
 .contact .box.gform{max-width:760px}
 .contact .gf{margin:18px -8px 0;background:#fff;border-radius:10px;overflow:hidden}
-.contact .gf iframe{display:block;width:100%;height:2150px;border:0}
+.contact .gf iframe{display:block;width:100%;height:1950px;border:0}
 .contact .gfalt{margin-top:14px;font-size:14px;color:#666}
 .contact .gfalt a{color:#111;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.contact .gf iframe{height:2350px}}
+@media(max-width:600px){.contact .gf iframe{height:2150px}}
